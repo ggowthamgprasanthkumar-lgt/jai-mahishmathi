@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechVault | Premium Electronics</title>
+    <meta name="description" content="Discover premium electronics, smartphones, laptops, and more.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-microchip"></i> TechVault
+            </a>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search by name or brand...">
+                <button aria-label="Search" id="searchBtn"><i class="fa-solid fa-search"></i></button>
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn" aria-label="Cart"><i class="fa-solid fa-shopping-cart"></i></button>
+                <button class="icon-btn" aria-label="User"><i class="fa-solid fa-user"></i></button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-search-container" id="mobileSearch">
+        <input type="text" id="mobileSearchInput" placeholder="Search by name or brand...">
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Sidebar Filters -->
+        <aside class="sidebar-filters" id="sidebarFilters">
+            <div class="filter-header">
+                <h2>Filters</h2>
+                <button class="close-filters-btn" id="closeFiltersBtn"><i class="fa-solid fa-times"></i></button>
+            </div>
+            
+            <div class="filter-section">
+                <h3>Category</h3>
+                <div class="filter-options" id="categoryFilters">
+                    <label class="custom-checkbox">
+                        <input type="checkbox" value="Phones" class="filter-checkbox" data-type="category" checked>
+                        <span class="checkmark"></span>
+                        Smartphones
+                    </label>
+                    <label class="custom-checkbox">
+                        <input type="checkbox" value="Laptops" class="filter-checkbox" data-type="category" checked>
+                        <span class="checkmark"></span>
+                        Laptops
+                    </label>
+                    <label class="custom-checkbox">
+                        <input type="checkbox" value="Gadgets" class="filter-checkbox" data-type="category" checked>
+                        <span class="checkmark"></span>
+                        Gadgets
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3>Brand</h3>
+                <div class="filter-options" id="brandFilters">
+                    <!-- Brands will be dynamically injected here -->
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3>Price Range</h3>
+                <div class="price-range">
+                    <div class="price-inputs">
+                        <span class="currency">$</span>
+                        <input type="number" id="minPrice" placeholder="Min" min="0">
+                        <span>-</span>
+                        <span class="currency">$</span>
+                        <input type="number" id="maxPrice" placeholder="Max" min="0">
+                    </div>
+                    <button class="apply-btn" id="applyPriceFilter">Apply</button>
+                </div>
+            </div>
+            <button class="reset-btn" id="resetFilters">Reset All Filters</button>
+        </aside>
+
+        <!-- Product Catalog -->
+        <section class="catalog-section">
+            <div class="catalog-header">
+                <h1 id="catalogTitle">All Products</h1>
+                <div class="catalog-controls">
+                    <button class="mobile-filter-btn" id="mobileFilterBtn">
+                        <i class="fa-solid fa-sliders"></i> Filters
+                    </button>
+                    <div class="sort-container">
+                        <label for="sortSelect">Sort by:</label>
+                        <select id="sortSelect">
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Top Rated</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="products-status" id="productsStatus">Showing products...</div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically injected here -->
+            </div>
+            
+            <div class="no-results" id="noResults" style="display: none;">
+                <i class="fa-solid fa-box-open"></i>
+                <h2>No products found</h2>
+                <p>Try adjusting your search or filters to find what you're looking for.</p>
+                <button class="btn-primary" id="clearSearchFiltersBtn">Clear search & filters</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Product Details Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModalBtn" aria-label="Close modal"><i class="fa-solid fa-times"></i></button>
+            <div class="modal-grid" id="modalDetails">
+                <!-- Modal content injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
